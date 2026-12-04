@@ -192,7 +192,7 @@ const PORTFOLIO_DATA = {
     {
       id: "diff-bot",
       title: "Differential Drive Robot in Gazebo",
-      subtitle: "ROS • Gazebo Simulation • 2D LiDAR • Autonomous Navigation",
+      subtitle: "ROS2 • Gazebo Simulation • 2D LiDAR • Autonomous Navigation",
       category: "sim embedded",
       badge: "GitHub Public Repo",
       duration: "2024",
@@ -202,9 +202,10 @@ const PORTFOLIO_DATA = {
       bullets: [
         "Constructed robot kinematics URDF model with caster balance wheels and high-torque differential drive plugins.",
         "Integrated 360-degree LiDAR sensor for environment scanning, mapping, and obstacle clearance.",
-        "Configured ROS navigation and localization nodes for autonomous path planning and waypoint following."
+        "Implemented autonomous navigation stack with ROS2 and Gazebo physics simulation for real-time path planning",
+        "Nav2 stack with AMCL localization, costmap generation, and move_base path planning for differential drive robots."
       ],
-      tags: ["Gazebo", "ROS", "URDF", "LiDAR", "Navigation", "Differential Drive"],
+      tags: ["Gazebo", "ROS2", "Nav2", "URDF", "LiDAR", "Navigation", "Localisation", "Differential Drive"],
       media: {
         type: "video",
         src: "./assets/videos/old_diff_drive.mp4",
@@ -221,21 +222,23 @@ const PORTFOLIO_DATA = {
       ]
     },
     {
-      id: "mujoco-fsm",
-      title: "FSM-Driven Robotic Pick-and-Place Simulation",
-      subtitle: "MuJoCo • Python • Finite State Machine • Kinematics",
+      id: "mujoco-panda-tamp",
+      title: "Autonomous Pick-and-Place with Task Planning on Franka Panda",
+      subtitle: "MuJoCo • Python • Jacobian IK • Task & Motion Planning • FSM Control",
       category: "sim",
-      badge: "Physics Simulation & Control",
+      badge: "GitHub Public Repo",
       duration: "2024",
-      featured: false,
+      featured: true,
       visible: true,
-      description: "Designed and simulated a multi-joint robotic manipulator in MuJoCo dynamic physics engine for high-precision autonomous pick-and-place manipulation.",
+      description: "Autonomous manipulation pipeline for a 7-DOF Franka Emika Panda in MuJoCo. The arm detects objects blocking its target, queues clearing tasks, and relocates a target box into a dish, using numerical Jacobian IK and a 500 Hz finite state machine.",
       bullets: [
-        "Constructed complete kinematic chain and physical contact properties within MuJoCo XML / MJCF definitions.",
-        "Architected a robust Finite State Machine (FSM) sequencing states: target approach, grasping, trajectory lifting, and precision placement.",
-        "Handled singularity detection, state recovery, and contact force stability."
+        "Implemented a 6-DOF Jacobian-based IK solver (position + orientation) using mj_jacSite, with error clipping and singularity detection via Jacobian rank checks.",
+        "Built a task-planning layer that detects obstacles blocking the target or stacked on top of it, then queues CLEAR tasks to randomized safe drop zones before the final PLACE task.",
+        "Designed a 3-stage waypoint planner (vertical lift, horizontal transit at clearance height, controlled descent) with live waypoint visualization in the viewer.",
+        "Developed an 8-state FSM running at 500 Hz, with grasp verification based on simulated finger-object contact and settling delays to prevent slips.",
+        "Applied gravity and Coriolis compensation (bias forces) to the arm joints for stable tracking."
       ],
-      tags: ["MuJoCo", "Python", "Finite State Machine", "Manipulators", "Kinematics"],
+      tags: ["MuJoCo", "Python", "Inverse Kinematics", "Jacobian", "TAMP", "Finite State Machine", "Franka Panda", "Manipulation", "NumPy", "SciPy"],
       media: {
         type: "video",
         src: "./assets/videos/Arm.mp4",
