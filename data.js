@@ -255,6 +255,36 @@ const PORTFOLIO_DATA = {
       ]
     },
     {
+      id: "goffy-bot-icp",
+      title: "goffy_bot_icp",
+      subtitle: "ROS 2 • C++ • Iterative Closest Point (ICP) • Gazebo Sim • 2D LiDAR",
+      category: "slam sim",
+      badge: "GitHub Public Repo",
+      duration: "2026",
+      featured: false,
+      visible: true,
+      description: "2D LiDAR scan matching and Iterative Closest Point (ICP) mapping pipeline in ROS 2 and Gazebo Sim, aligning consecutive laser scans in real time to reconstruct the environment map.",
+      bullets: [
+        "Implemented real-time Iterative Closest Point (ICP) scan-to-scan and scan-to-map registration in C++ for 2D LiDAR point clouds.",
+        "Simulated a mobile robot in Gazebo Sim (`goffy_stolen_world`) with live 2D laser scan acquisition and odometry estimation.",
+        "Visualized aligned point clouds and incremental map reconstruction alongside the Gazebo physics environment."
+      ],
+      tags: ["ROS 2", "C++", "ICP", "2D LiDAR", "SLAM", "Gazebo Sim", "Scan Matching"],
+      media: {
+        type: "video",
+        src: "./assets/videos/goffy_bot_icp.webm",
+        poster: "./assets/images/goffy_bot_icp_poster.png",
+        alt: "goffy_bot_icp Gazebo and ICP Mapping Demo",
+        caption: "Gazebo Sim environment alongside real-time ICP 2D LiDAR scan registration and mapping"
+      },
+      gallery: [
+        { type: "video", src: "./assets/videos/goffy_bot_icp.webm", poster: "./assets/images/goffy_bot_icp_poster.png", title: "ICP Mapping Video", caption: "Gazebo Sim environment alongside real-time ICP 2D LiDAR scan registration and mapping" }
+      ],
+      links: [
+        { label: "GitHub Repo", url: "https://github.com/Dhwij-WizarD/goffy_bot_icp", icon: "github" }
+      ]
+    },
+    {
       id: "hexapod",
       title: "Hexapod Spider Robot",
       subtitle: "Raspberry Pi 4 • Python • Hardware Design • Streaming",
